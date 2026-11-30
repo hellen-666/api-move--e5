@@ -3,6 +3,9 @@ import { Router } from "express";
 
 //IMPORTA O CONTROLLER DE EXERCICIOS
 import ExercicioController from "../controllers/exercicioControler.js"
+import type { IExercicioRepository }from "../repositories/IExercicioRepository.js"
+import { MongoExercicioRepository } from "../repositories/MongoExercicioRepository.js";
+import { PostgresExercicioRepository } from "../repositories/PostgresExercicioRepository.js";
 
 //IMPORTA O MIDDLEWARE (VALIDAÇÃO DE DADOS)
 import { validarDados } from "../middlewares/dataValidator.js";
@@ -13,8 +16,16 @@ import { criarExercicioValidator, atualizarExercicioValidator } from "../validat
 //INICIALIZAR O GERENCIADOR DE ROTAS DO EXPRESS
 const router = Router();
 
+//INJEÇÃO DE DEPENDÊNCIA INSTANCIA O REPOSITÓRIO E INJETA NO CONTROLLER
+const exercicioRepository: IExercicioRepository =
+    process.env.DB_TYPE === "postgres"
+        ? new PostgresExercicioRepository()
+        : new MongoExercicioRepository;
+
+const exercicioController = new ExercicioController(exercicioRepository);
+
 //1º ROTAS ESTÁTICAS DE BUSCA
-router.get("/exercicio", ExercicioController.listar);
+router.get("/exercicio", (req, res) => exercicioController.listar(req, res));
 router.get("/exercicio/busca", ExercicioController.buscaPorFiltro);
 
 //2º ROTA DINÂMICA DE BUSCA
