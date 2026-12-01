@@ -26,16 +26,16 @@ const exercicioController = new ExercicioController(exercicioRepository);
 
 //1º ROTAS ESTÁTICAS DE BUSCA
 router.get("/exercicio", (req, res) => exercicioController.listar(req, res));
-router.get("/exercicio/busca", ExercicioController.buscaPorFiltro);
+router.get("/exercicio/busca", (req, res) => exercicioController.buscaPorFiltro(req, res));
 
 //2º ROTA DINÂMICA DE BUSCA
-router.get("/exercicio/:id", ExercicioController.buscarPorId);
+router.get("/exercicio/:id",(req, res) =>  exercicioController.buscarPorId(req, res));
 
 //2º ROTAS ESTÁTICA/DINÂMICAS DE ESCRITA E REMOÇÃO
-router.post("/exercicio", validarDados(criarExercicioValidator), ExercicioController.cadastrar);
-router.put("/exercicio/:id", validarDados(criarExercicioValidator), ExercicioController.atualizar);
-router.patch("/exercicio/:id", validarDados(atualizarExercicioValidator), ExercicioController.atualizarParcial);
-router.delete("/exercicio/:id", ExercicioController.deletar);
+router.post("/exercicio", validarDados(criarExercicioValidator), (req, res) => exercicioController.cadastrar(req, res));
+router.put("/exercicio/:id", validarDados(criarExercicioValidator), (req, res) => exercicioController.atualizar(req as any, res));
+router.patch("/exercicio/:id", validarDados(atualizarExercicioValidator), (req, res) => exercicioController.atualizarParcial(req as any, res));
+router.delete("/exercicio/:id", (req, res) => exercicioController.deletar(req, res));
 
 //EXPORTAR
 export default router;
