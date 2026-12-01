@@ -13,6 +13,6 @@ export interface UserData {
 }
 
 export interface IUserRepository {
-    findBtEmail(email: string): Promise<UserData | null>;
+    findByEmail(email: string): Promise<UserData | null>;
     create(data: CreateUserDTO): Promise<UserData>;
 }

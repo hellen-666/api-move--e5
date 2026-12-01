@@ -54,17 +54,11 @@ export class PostgresExercicioRepository implements IExercicioRepository {
         }
 
         if (filtros.muscle_group) {
-            where.grupo_muscular = {
-                contains: filtros.muscle_group,
-                mode: "insensitive",
-            };
+            where.grupo_muscular = filtros.muscle_group;
         }
 
         if (filtros.difficulty) {
-            where.dificuldade = {
-                contains: filtros.difficulty,
-                mode: "insensitive",
-            };
+            where.dificuldade = filtros.difficulty;
         }
 
         return await prisma.exercicio.findMany({ where });
