@@ -1,5 +1,4 @@
 import { type Request, type Response } from "express";
-import Exercicio, { type InterfaceExercicio } from "../models/exercicio.js"
 import type { IExercicioRepository, ExercicioDTO, FiltroExercicioDTO } from "../repositories/IExercicioRepository.js";
 
 class ExercicioController{

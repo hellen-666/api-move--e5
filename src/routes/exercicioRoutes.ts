@@ -2,7 +2,7 @@
 import { Router } from "express";
 
 //IMPORTA O CONTROLLER DE EXERCICIOS
-import ExercicioController from "../controllers/exercicioControler.js"
+import ExercicioController from "../controllers/exercicioController.js"
 import type { IExercicioRepository }from "../repositories/IExercicioRepository.js"
 import { MongoExercicioRepository } from "../repositories/MongoExercicioRepository.js";
 import { PostgresExercicioRepository } from "../repositories/PostgresExercicioRepository.js";
