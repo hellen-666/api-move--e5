@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import exercicioRoutes from "./routes/exercicioRoutes.js"
 import swaggerUi from "swagger-ui-express"
 import { swaggerDocument } from "./docs/swagger.js";
+import authRoutes from "./routes/authRoutes.js"
 
 const app = express();
 
@@ -20,5 +21,6 @@ app.get("/", (req: Request, res: Response) => {
 
 //REGISTRAR AS ROTAS DE "EXERCÍCIOS" NA APLICAÇÃO
 app.use(exercicioRoutes);
+app.use(authRoutes);
 
 export default app;
