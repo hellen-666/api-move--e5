@@ -12,6 +12,7 @@ import { validarDados } from "../middlewares/dataValidator.js";
 
 //IMPORTA OS SCHEMAS DO ZOD (VALIDADOR)
 import { criarExercicioValidator, atualizarExercicioValidator } from "../validators/exercicioValidator.js";
+import { authMiddleware } from "../middlewares/authMiddleware.js";
 
 //INICIALIZAR O GERENCIADOR DE ROTAS DO EXPRESS
 const router = Router();
@@ -31,11 +32,11 @@ router.get("/exercicio/busca", (req, res) => exercicioController.buscaPorFiltro(
 //2º ROTA DINÂMICA DE BUSCA
 router.get("/exercicio/:id",(req, res) =>  exercicioController.buscarPorId(req, res));
 
-//2º ROTAS ESTÁTICA/DINÂMICAS DE ESCRITA E REMOÇÃO
-router.post("/exercicio", validarDados(criarExercicioValidator), (req, res) => exercicioController.cadastrar(req, res));
-router.put("/exercicio/:id", validarDados(criarExercicioValidator), (req, res) => exercicioController.atualizar(req as any, res));
-router.patch("/exercicio/:id", validarDados(atualizarExercicioValidator), (req, res) => exercicioController.atualizarParcial(req as any, res));
-router.delete("/exercicio/:id", (req, res) => exercicioController.deletar(req, res));
+//3º ROTAS ESTÁTICA/DINÂMICAS DE ESCRITA E REMOÇÃO
+router.post("/exercicio", authMiddleware, validarDados(criarExercicioValidator), (req, res) => exercicioController.cadastrar(req, res));
+router.put("/exercicio/:id", authMiddleware, validarDados(atualizarExercicioValidator), (req, res) => exercicioController.atualizar(req as any, res));
+router.patch("/exercicio/:id", authMiddleware, validarDados(atualizarExercicioValidator), (req, res) => exercicioController.atualizarParcial(req as any, res));
+router.delete<{ id: string }>("/exercicio/:id ", authMiddleware, (req, res) => exercicioController.deletar(req, res));
 
 //EXPORTAR
 export default router;
