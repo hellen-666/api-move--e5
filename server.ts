@@ -3,6 +3,7 @@ import app from "./src/app.js";
 import conectaNaDatabase from "./src/config/db_connect.js";
 import prisma from "./src/config/db_ConnectPostgre.js";
 
+//Definição de porta do servidor
 const porta = process.env.PORT || 3000;
 const dbType = (process.env.DB_TYPE || "mongo").toLowerCase();
 

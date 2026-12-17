@@ -1,12 +1,29 @@
 import express from "express";
 import type { Request, Response } from "express";
-import exercicioRoutes from "./routes/exercicioRoutes.js"
-import swaggerUi from "swagger-ui-express"
+import exercicioRoutes from "./routes/exercicioRoutes.js";
+import swaggerUi from "swagger-ui-express";
 import { swaggerDocument } from "./docs/swagger.js";
-import authRoutes from "./routes/authRoutes.js"
-import { notFoundHandler, errorHandler } from "./middlewares/errorHandler.js"
+import authRoutes from "./routes/authRoutes.js";
+import cors from "cors";
+import helmet from "helmet";
+import { notFoundHandler, errorHandler } from "./middlewares/errorHandler.js";
 
 const app = express();
+
+//PROTEÇÃO DO CABEÇALHO HTTP NA CAMADA DE ENTRADA
+app.use(helmet());
+
+//CORS: LIBERAÇÃO CONTROLADA DE CONSUMO EXTERNO
+const allowedOrigins = process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim()): "*";
+
+app.use(
+    cors({
+        origin: allowedOrigins,
+        methods: ["GET", "POST", "PUT", "PACTH", "DELETE", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization"],
+    })
+);
 
 //MIDDLEWARE
 app.use(express.json());
