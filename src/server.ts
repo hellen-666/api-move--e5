@@ -1,7 +1,7 @@
 import "dotenv/config";
-import app from "./src/app.js";
-import conectaNaDatabase from "./src/config/db_connect.js";
-import prisma from "./src/config/db_ConnectPostgre.js";
+import app from "./app.js";
+import conectaNaDatabase from "./config/db_connect.js";
+import prisma from "./config/db_ConnectPostgre.js";
 
 //Definição de porta do servidor
 const porta = process.env.PORT || 3000;
